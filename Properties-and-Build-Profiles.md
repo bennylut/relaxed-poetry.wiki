@@ -83,7 +83,7 @@ There are two types of build profiles: manual and automatic, they are described 
 A manual build profile is just a file, `rp-build/profiles/X.toml` located in your project directory where `X` is the profile name.
 The file content is a single toml-table : `tool.relaxed-poetry.properties` which contains the required property overrides (any other table will be ignored).
 
-For example, a static profile named 'cuda-11' can be added as follows:
+For example, a manual profile named 'cuda-11' can be added as follows:
 ```toml
 # rp-build/profiles/cuda-11
 [tool.relaxed-poetry.properties]
