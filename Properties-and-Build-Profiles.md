@@ -205,7 +205,7 @@ class Execution(Protocol):
 
 A common use-case is to have a profile for local development where you want to have some dependencies point to a local editable copy, or use a hardware-specific version (hardware optimized numpy or torch). In this use-case, we want to activate some sort of "local" profile while developing our app/lib. Since the build command needs to create a general - non development distribution we want to run it without the local profile. 
 
-This can of-course can be achieved using manual build profiles but it is cumbersome and error prone. We can instead use automatic profiles, simply by adding the following to `rp-build/profiles/local-dev.py`: 
+This can of-course be achieved using manual build profiles but it is cumbersome and error prone. We can instead use automatic profiles, simply by adding the following to `rp-build/profiles/local-dev.py`: 
 
 ```python
 # rp-build/profiles/local-dev.py
