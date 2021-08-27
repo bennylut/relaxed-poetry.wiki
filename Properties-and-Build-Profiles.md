@@ -34,11 +34,11 @@ The environment variable will be evaluated as json, so string values should be d
 ```
 2. By manual and automatic build profiles - see the Build Profiles section down this page 
 
-Relaxed poetry apply poetry overrides (value changes) in the following order:
-1. The default property value is assigned
+Relaxed-Poetry determine the property value by executing the following steps:
+1. The default property value which is given in pyproject.toml/tool.relaxed-poetry.properties is assigned
 2. Automatic build profiles run, and may change the property values
 3. Manual build profiles run, and may change the property values
-4. Environment variables are consulted and may change the property values 
+4. Environment variables are consulted and may replace the property values 
 
 ## Substitution
 Property value substitution will happen only for a string that starts with "$" and then follow an existing property name
