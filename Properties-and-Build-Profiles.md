@@ -32,7 +32,13 @@ The environment variable will be evaluated as json, so string values should be d
 ```bash
 > export local-lib-dep='">1.2.3"' # notice the double quote - ' and then "
 ```
-2. By build profiles - the preferred way, see the Build Profiles section down this page
+2. By manual and automatic build profiles - see the Build Profiles section down this page 
+
+Relaxed poetry apply poetry overrides (value changes) in the following order:
+1. The default property value is assigned
+2. Automatic build profiles run, and may change the property values
+3. Manual build profiles run, and may change the property values
+4. Environment variables are consulted and may change the property values 
 
 ## Substitution
 Property value substitution will happen only for a string that starts with "$" and then follow an existing property name
@@ -209,4 +215,7 @@ if execution.command_name != 'build':
 ``` 
 
 (We probably also want to add `rp-build/profiles/local-dev.py` to `.gitignore` as it is specific to our machine)
+
+
+
 
