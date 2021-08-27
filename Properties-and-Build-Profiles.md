@@ -28,10 +28,50 @@ Property values can be overridden in two methods
 > export local-lib-dep='{path="path-to-local-lib", develop=true}'
 > rp install # or update or anything you like
 ```
+The environment variable will be evaluated as json, so string values should be double quoted:
+```bash
+> export local-lib-dep='">1.2.3"' # notice the double quote - ' and then "
+```
 2. By build profiles - the preferred way, see the Build Profiles section down this page
 
 ## Substitution
-not within strings - full values only
+Property value substitution will happen only for a string that starts with "$" and then follow an existing property name
+```toml
+[tool.relaxed-poetry.properties]
+prop1="prop1-value"
 
-## Usage recommendations
+[some.other.section]
+
+# will get substituted into "prop1-value"
+some-key="$prop1"
+
+# will not get substituted, as no property named prop2 exists
+some-other-key="$prop2"
+
+# will not get substituted, only full value replacement is allowed
+yet-another-key="a string with $prop1 in it"
+```
+
+The substituted value can be anything supported by toml
+```toml
+[tool.relaxed-poetry.properties]
+bool-prop=true
+str-prop="hello"
+dict-prop={ x = 1 }
+list-prop=[1,2,3]
+# you get the point.. 
+```
+
+Properties can substitute values within other properties. 
+notice though, that circular property-referencing will result with an error.
+
+```toml
+[tool.relaxed-poetry.properties]
+some-prop=true
+some-other-prop={ x = "$some-prop" }
+```
+
+## Use cases and recommendations 
+As seen in the sections above, the main (but not only) use case for properties is to specify dynamic versioning information. 
+When doing so, notice that when building the project, relaxed-poetry uses the versions after the substitution and store them in the different distribution types (wheel and sdist). In other words, no dynamic versioning will happen on the client (installer) side.
 
