@@ -75,3 +75,48 @@ some-other-prop={ x = "$some-prop" }
 As seen in the sections above, the main (but not only) use case for properties is to specify dynamic versioning information. 
 When doing so, notice that when building the project, relaxed-poetry uses the versions after the substitution and store them in the different distribution types (wheel and sdist). In other words, no dynamic versioning will happen on the client (installer) side.
 
+# Build Profiles
+Build profiles allows you to group together set of property overrides and run them on demand.
+
+## How to create build profiles?
+There are two types of build profiles:
+
+**Static build profiles**: a file, `rp-build/profiles/X.toml` located in your project directory where `X` is the profile name.
+The file content is a single toml-table : `tool.relaxed-poetry.properties` which contains the required property overrides (any other table will be ignored).
+
+For example, a static profile named 'cuda-11' can be added as follows:
+```toml
+# rp-build/profiles/cuda-11
+[tool.relaxed-poetry.properties]
+torch-dep = { version = "=1.9.0+cu111", source = "pytorch" }
+torchvision-dep = { version = "=0.10.0+cu111", source = "pytorch" }
+```
+
+```toml
+# pyproject.toml
+
+#...
+
+[tool.relaxed-poetry.properties]
+torch-dep = "=1.9.0"
+torchvision-dep = "=0.10.0"
+
+[tool.poetry.dependencies]
+torch="$torch-dep"
+torchvision="$torchvision-dep"
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu111/"
+secondary = true
+
+#...
+
+``` 
+
+You can then activate the profile in any `rp` command
+```bash
+> rp --profile cuda-11 install
+```
+
+
