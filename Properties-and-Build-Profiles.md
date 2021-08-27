@@ -79,8 +79,6 @@ When doing so, notice that when building the project, relaxed-poetry uses the ve
 Build profiles allows you to group together set of property overrides and run them on demand.
 There are two types of build profiles: manual and automatic, they are described in the following sections. 
 
- while automatic profiles are activated automatically and can for example, adjust some build properties to a specific machine (e.g., depend on a cuda-11 versions of a library if cuda-11 is installed on the installing machine)
-
 ## Manual build profiles
 A manual build profile is just a file, `rp-build/profiles/X.toml` located in your project directory where `X` is the profile name.
 The file content is a single toml-table : `tool.relaxed-poetry.properties` which contains the required property overrides (any other table will be ignored).
@@ -155,4 +153,60 @@ torchvision-dep = { version = "=0.10.0+cu111", source = "pytorch" }
 other-lib={path="../path-to-other-lib", develop=true}
 ```
 
+## Automatic Build Profiles
+An automatic build profile is a python module, `rp-build/profiles/X.py` located in your project directory where `X` is the profile name.
+The module will get executed within an "automatic-build-profile-context" when relaxed-poetry reads `pyproject.toml` and will be allowed to submit new property values (as described bellow). 
+
+### Automatic Build Profile Context
+An automatic build profile module should only use the standard python 3.5+ library, and the following predefined globals: 
+```python
+props: Properties
+execution: Execution
+```
+
+With the following protocols:
+
+```python
+class Properties(Protocol):
+
+    @abstractmethod
+    def __getitem__(self, property_name: str) -> Any:
+        """
+        :param property_name: the property name to get
+        :return: the current property value
+        """
+
+    @abstractmethod
+    def __setitem__(self, property_name: str, val: Any):
+        """
+        :param property_name: the property name to set
+        :param val: the new value to assign to this property
+        """
+
+
+class Execution(Protocol):
+
+    @property
+    @abstractmethod
+    def command_name(self) -> str:
+        """
+        :return the currently running command name (install, update, build, etc.)
+        """
+
+```
+
+### Example
+
+A common use-case is to have a profile for local development where you want to have some dependencies point to a local editable copy, or use a hardware-specific version (hardware optimized numpy or torch). In this use-case, we want to activate some sort of "local" profile while developing our app/lib. Since the build command needs to create a general - non development distribution we want to run it without the local profile. 
+
+This can of-course can be achieved using manual build profiles but it is cumbersome and error prone. We can instead use automatic profiles, simply by adding the following to `rp-build/profiles/local-dev.py`: 
+
+```python
+# rp-build/profiles/local-dev.py
+
+if execution.command_name != 'build':
+    props["some-dep"] = { path: '../some-dep-local-copy', develop: True }
+``` 
+
+(We probably also want to add `rp-build/profiles/local-dev.py` to `.gitignore` as it is specific to our machine)
 
