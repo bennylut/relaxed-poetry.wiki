@@ -211,7 +211,7 @@ This can of-course be achieved using manual build profiles but it is cumbersome 
 # rp-build/profiles/local-dev.py
 
 if execution.command_name != 'build':
-    props["some-dep"] = { path: '../some-dep-local-copy', develop: True }
+    props["some-dep"] = { "path": '../some-dep-local-copy', "develop": True }
 ``` 
 
 (We probably also want to add `rp-build/profiles/local-dev.py` to `.gitignore` as it is specific to our machine)
