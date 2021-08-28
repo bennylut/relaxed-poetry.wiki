@@ -2,7 +2,7 @@ Relaxed-Poetry provides a custom installer that will install `relaxed-poetry` is
 
 ### osx / linux / bashonwindows install instructions
 ```bash
-curl -sSL https://raw.githubusercontent.com/bennylut/relaxed-poetry/master/install-poetry.py | python -
+curl -sSL https://raw.githubusercontent.com/bennylut/relaxed-poetry/master/install-poetry.py | `which python3 || which python` -
 ```
 ### windows powershell install instructions
 ```powershell
