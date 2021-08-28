@@ -1,4 +1,3 @@
-# Forced dependency versions
 provides a way to force a specific version of a dependency - ignoring all conflicts. See [Issue 697](https://github.com/python-poetry/poetry/issues/697) to understand the pain :)
 
 Sadly, many packages fail to specify their dependencies properly, or bound them with an excessively narrow version range.
