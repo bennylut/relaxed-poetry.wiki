@@ -15,6 +15,6 @@ The relaxations and behavior changes done in this fork can be divided into 3 gro
   - these issues are the main reason why this fork was made as a standalone alternative and not a PR.
 - Issues that already has an open PR with a solution waiting, but required by projects in my team. 
   - For these issues, when the PR or another fix/workaround will get accepted, the relaxation will get deprecated in relaxed-poetry (in the most user-transparent way possible)
-- Issues that resulted in new features 
+- New features 
   - These new features will get battle tested for some time and if works well, will be offered to the original poetry maintainers.
   - if functionality-equivalent features will be added to the original poetry, the redundant features in relaxed-poetry will get deprecated or bridged-over (in the most user-transparent way possible).
