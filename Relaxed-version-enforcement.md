@@ -96,3 +96,9 @@ Will require python version: >=3.8,<3.11
 
 As can be seen by the output, python version requirements were tighten into >=3.8,<3.11 within the built distributions.
 > :information_source: This build command behavior can be disabled using the `--keep-python-bounds` flag.
+
+## Common (though non-standard) python constraints
+
+As can be read in [Issue 4201](https://github.com/python-poetry/poetry/issues/4201), If a dependent package specifies a required python version constraint using the format: `><=x.y.*` (e.g., `>=3.6.*`) which is not a valid PEP 345/PEP 440 constraint, poetry refuse to install it. 
+
+While standards are very important (especially in a chaotic environment like python's eco-system), this packages are very common and in use by many packages. For this reason, instead of rejecting the dependent package, relaxed-poetry emits a warning and retry the resolution with a truncated constraint (i.e., '>=3.5.*' will be replaced with '>=3.5') in most cases this allows the dependency to be installed.
