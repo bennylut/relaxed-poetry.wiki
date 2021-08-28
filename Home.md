@@ -1,4 +1,4 @@
-## Relaxed Poetry
+## What is `Relaxed Poetry`
 This fork, serve as a relaxed version of poetry (currently based on poetry `v1.2.0a2`).
 
 Poetry is a great tool and was a perfect fit for my team. 
