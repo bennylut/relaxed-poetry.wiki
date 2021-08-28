@@ -1,5 +1,5 @@
 # Forced dependency versions
-provides a way to force a specific version of a dependency - ignoring all conflicts 
+provides a way to force a specific version of a dependency - ignoring all conflicts. See [Issue 697](https://github.com/python-poetry/poetry/issues/697) to understand the pain :)
 
 Sadly, many packages fail to specify their dependencies properly, or bound them with an excessively narrow version range.
 If you found yourself in a situation where dependency resolution fails to find a solution due to such dependent package, you are encouraged to contact the package maintainer and report this issue (asking them to broaden the version range.) 
