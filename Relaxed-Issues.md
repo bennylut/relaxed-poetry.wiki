@@ -17,10 +17,3 @@ url = "https://download.pytorch.org/whl/cu111/"
 secondary = true
 ```
    
-### [Issue 4201](https://github.com/python-poetry/poetry/issues/4201)  
-- **Description:** If a dependent package specifies a required python version constraint using the format: `><=x.y.*` (e.g., `>=3.6.*`) which is not a valid PEP 345/PEP 440 constraint, 
- poetry refuse to install it. 
-- **Relaxation:** Instead of rejecting the dependent package, This version emits a warning and retry the resolution with a truncated constraint 
- (i.e., '>=3.5.*' will be replaced with '>=3.5') in most cases this allows the dependency to be installed.
-- **Example use case:** Installing packages like nltk which requires python version to be `3.5.*` now possible.
-  
