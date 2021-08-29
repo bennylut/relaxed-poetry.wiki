@@ -1,4 +1,4 @@
-:point_up: If you worked with poetry before, the relaxed-poetry command name is `rp` and not `poetry`
+:point_up: The installed relaxed-poetry command name is `rp` 
 
 Relaxed-Poetry provides a custom installer that will install `relaxed-poetry` isolated from the rest of your system and expose it via the `rp` command.
 
