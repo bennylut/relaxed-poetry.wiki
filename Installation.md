@@ -1,5 +1,6 @@
 
-Relaxed-Poetry provides a custom installer that will install `relaxed-poetry` isolated from the rest of your system 
+Relaxed-Poetry provides a custom installer that will install `relaxed-poetry` isolated from the rest of your system.
+ 
 :point_up: The installed relaxed-poetry command name is `rp` 
 
 
