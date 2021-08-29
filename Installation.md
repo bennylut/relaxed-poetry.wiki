@@ -1,7 +1,7 @@
 
 Relaxed-Poetry provides a custom installer that will install `relaxed-poetry` isolated from the rest of your system.
  
-:point_up: The installed relaxed-poetry command name is `rp` 
+:point_up: The installed relaxed-poetry command name is `rp` and it accept all of the original poetry arguments
 
 
 ### osx / linux / bashonwindows install instructions
