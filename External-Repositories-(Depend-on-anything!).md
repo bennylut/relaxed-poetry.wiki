@@ -214,5 +214,5 @@ And finally use it in our application
 say.py
 import os
 
-os.system("command/run cowsay 'hello relaxed-poetry!'")
+os.system("commands/run cowsay 'hello relaxed-poetry!'")
 ```
