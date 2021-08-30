@@ -116,10 +116,10 @@ ner--ner-ontonotes-bert-torch = {version="*", source="deeppavlov_models"}
 
 ```
 
-and then create an external repository deeppavlov_models.py
+and then create an external repository: deeppavlov_models
 
 ```python
-# rp-build/repositories/
+# rp-build/repositories/deeppavlov_models.py
 
 def match_best(requirement: ResourceRequirement) -> Optional[Resource]:
     return Resource(requirement.name, "1.0.0")
