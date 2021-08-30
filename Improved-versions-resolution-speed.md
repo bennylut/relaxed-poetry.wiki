@@ -22,7 +22,7 @@ To mitigate this issue, in relaxed-poetry, secondery source is used only if a de
 
 **Example:**
 (based on [piroro-hs's solution to Issue 4231](https://github.com/python-poetry/poetry/issues/4231#issuecomment-871442657)) 
-installing pytorch with cuda 11 is now much less slower since relaxed-poetry does not consider the "pytorch" source for regular dependencies.  
+installing pytorch with cuda 11 is now much faster since relaxed-poetry does not consider the "pytorch" source for regular dependencies.  
 ```toml
 [tool.poetry.dependencies]
 torch = { version = "=1.9.0+cu111", source = "pytorch" }
