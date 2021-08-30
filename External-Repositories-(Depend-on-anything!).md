@@ -159,7 +159,7 @@ JUNEST=f"{os.getcwd()}/commands/bin/junest"
 
 
 def match_best(requirement: ResourceRequirement) -> Optional[Resource]:
-    if requirement.name == 'junest'
+    if requirement.name == 'junest':
         return Resource(requirement.name, "latest")
     return None
 
