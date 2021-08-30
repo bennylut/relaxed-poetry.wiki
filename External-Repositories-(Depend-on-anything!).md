@@ -207,3 +207,12 @@ Note that the resource returned from `match_best` specify a dependency from anot
 ```console
 > rp add cowsay --source=aur
 ```
+
+And finally use it in our application
+
+```python
+say.py
+import os
+
+os.system("command/run cowsay 'hello relaxed-poetry!'")
+```
