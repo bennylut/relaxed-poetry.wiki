@@ -97,8 +97,8 @@ External repositories code is executed inside the environment of the project aft
 The best way to understand how to use external source and what they are good for is to look at some common examples, the following is several use cases that seem common.
 
 ### External Data science models
-We will use the `deeppavlov` library for this one, after installing it you can download a selected model using the command 
-```
+We will use the `deeppavlov` library for this one, after installing it you can download a selected model by running the code:
+```python
 from deeppavlov import configs, build_model
 build_model(configs.ner.ner_ontonotes_bert_torch, download=True)
 ```
