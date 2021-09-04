@@ -5,7 +5,7 @@ If we build it in a single package, the programmatic api consumer will have to a
 
 In this document, we will refer to a project that contains several sub-packages as a multi-package project. Relaxed Poetry (RP) has a support for such projects which makes managing them a lot easier. 
 
-## Multi-Package Project structure
+## Multi-Package Project
 A multi-package project is a directory that contains a pyproject.toml with the following table:
 
 ```toml
@@ -26,7 +26,7 @@ When invoking the `rp` cli on a parent project its behavior is modified as follo
 - `config`, `new`, and `init` will act normally
 - The rest of the commands are unavailable.
 
-## Sub-project structure
+## Sub-project
 Sub-projects are just a regular relaxed-poetry projects, if the sub-project is located in a directory that cannot be found inside a parent project directory (in other words it is not nested inside a parent project) then the parent project must be defined in the `pyproject toml` as follows:
 
 ```toml
