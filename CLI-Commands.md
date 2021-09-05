@@ -16,7 +16,9 @@ Same as [original](https://python-poetry.org/docs/cli/#new)
 Same as [original](https://python-poetry.org/docs/cli/#init)
 
 ## install
-Same as [original](https://python-poetry.org/docs/cli/#install).
+Same as [original](https://python-poetry.org/docs/cli/#install), with the following changes:
+
+#### Behavior changes
 * On multi-package projects, propagate the operation for all sub projects
 
 ## update
@@ -45,7 +47,9 @@ Same as [original](https://python-poetry.org/docs/cli/#build), with the followin
 - `--keep-python-bounds`, `-k`: don't automatically bound your python version constraint, keep it as it is in the `pyproject.toml` file.
 
 ## publish
-Same as [original](https://python-poetry.org/docs/cli/#publish)
+Same as [original](https://python-poetry.org/docs/cli/#publish), with the following changes:
+
+#### Behavior changes
 * On multi-package projects, propagate the operation for all sub projects
 
 ## config
@@ -61,7 +65,9 @@ Same as [original](https://python-poetry.org/docs/cli/#shell)
 Same as [original](https://python-poetry.org/docs/cli/#check)
 
 ## lock
-Same as [original](https://python-poetry.org/docs/cli/#lock)
+Same as [original](https://python-poetry.org/docs/cli/#lock), with the following changes:
+
+#### Behavior changes
 * On multi-package projects, propagate the operation for all sub projects
 
 ## version
