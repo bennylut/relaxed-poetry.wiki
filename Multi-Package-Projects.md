@@ -1,5 +1,3 @@
-:warning: **This is a feature draft, the development of this feature is ongoing and it is not available in the current version**
-
 There are several situations where dividing your project into several sub-packages is a good practice. For example, say that we are building a library that can also act as a standalone tool, we want to provide both programmatic api access and cli access. 
 If we build it in a single package, the programmatic api consumer will have to also depend on the libraries that are requires for the cli even though they doesn't needs it. Splitting the package into two packages one for the library and one for the cli (which requires the library internally) allows the api user to depend only on the library while a cli user can depend on the cli package. 
 
