@@ -16,8 +16,8 @@ Same as [original](https://python-poetry.org/docs/cli/#new)
 Same as [original](https://python-poetry.org/docs/cli/#init)
 
 ## install
-Same as [original](https://python-poetry.org/docs/cli/#install)
-On multi-package projects, propagate the operation for all sub projects
+Same as [original](https://python-poetry.org/docs/cli/#install).
+* On multi-package projects, propagate the operation for all sub projects
 
 ## update
 Same as [original](https://python-poetry.org/docs/cli/#update)
@@ -33,17 +33,20 @@ Same as [original](https://python-poetry.org/docs/cli/#show)
 
 ## build
 Same as [original](https://python-poetry.org/docs/cli/#build), with the following changes:
-On multi-package projects, propagate the operation for all sub projects
+
 
 #### Behavior changes
-`rp build` command automatically attempts to bound your python version constraint using your dependencies and store the bounded value in the built distributions. See [this explanation](https://github.com/bennylut/relaxed-poetry/wiki/Relaxed-version-enforcement#python-version-bounds) for the reasons behind this behavior. 
+* On multi-package projects, propagate the operation for all sub projects
+* `rp build` command automatically attempts to bound your python version constraint using your dependencies and store the bounded value in the built distributions. See [this explanation](https://github.com/bennylut/relaxed-poetry/wiki/Relaxed-version-enforcement#python-version-bounds) for the reasons behind this behavior. 
+
+
 
 #### Flags Added
 - `--keep-python-bounds`, `-k`: don't automatically bound your python version constraint, keep it as it is in the `pyproject.toml` file.
 
 ## publish
 Same as [original](https://python-poetry.org/docs/cli/#publish)
-On multi-package projects, propagate the operation for all sub projects
+* On multi-package projects, propagate the operation for all sub projects
 
 ## config
 Same as [original](https://python-poetry.org/docs/cli/#config)
@@ -59,7 +62,7 @@ Same as [original](https://python-poetry.org/docs/cli/#check)
 
 ## lock
 Same as [original](https://python-poetry.org/docs/cli/#lock)
-On multi-package projects, propagate the operation for all sub projects
+* On multi-package projects, propagate the operation for all sub projects
 
 ## version
 Same as [original](https://python-poetry.org/docs/cli/#version)
