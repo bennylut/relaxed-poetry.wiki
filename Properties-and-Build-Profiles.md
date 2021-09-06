@@ -86,12 +86,12 @@ Build profiles allows you to group together set of property overrides and run th
 There are two types of build profiles: manual and automatic, they are described in the following sections. 
 
 ## Manual build profiles
-A manual build profile is just a file, `buildsys/profiles/X.toml` located in your project directory where `X` is the profile name.
+A manual build profile is just a file, `etc/rp/profiles/X.toml` located in your project directory where `X` is the profile name.
 The file content is a single toml-table : `tool.relaxed-poetry.properties` which contains the required property overrides (any other table will be ignored).
 
 For example, a manual profile named 'cuda-11' can be added as follows:
 ```toml
-# buildsys/profiles/cuda-11
+# etc/rp/profiles/cuda-11
 [tool.relaxed-poetry.properties]
 torch-dep = { version = "=1.9.0+cu111", source = "pytorch" }
 torchvision-dep = { version = "=0.10.0+cu111", source = "pytorch" }
@@ -138,7 +138,7 @@ you can also activate multiple profiles at once and they will override propertie
 For example, given the previous example and an additional profile:
 
 ```toml
-# buildsys/profiles/local-develop
+# etc/rp/profiles/local-develop
 
 [tool.relaxed-poetry.properties]
 torch-dep = { version = "=1.8.0+cu111", source = "pytorch" }
@@ -160,7 +160,7 @@ other-lib={path="../path-to-other-lib", develop=true}
 ```
 
 ## Automatic Build Profiles
-An automatic build profile is a python module, `buildsys/profiles/X.py` located in your project directory where `X` is the profile name.
+An automatic build profile is a python module, `etc/rp/profiles/X.py` located in your project directory where `X` is the profile name.
 The module will get executed within an "automatic-build-profile-context" when relaxed-poetry reads `pyproject.toml` and will be allowed to submit new property values (as described bellow). 
 
 ### Automatic Build Profile Context
@@ -205,16 +205,16 @@ class Execution(Protocol):
 
 A common use-case is to have a profile for local development where you want to have some dependencies point to a local editable copy, or use a hardware-specific version (hardware optimized numpy or torch). In this use-case, we want to activate some sort of "local" profile while developing our app/lib. Since the build/publish commands needs to create a general - non development distribution we want to run them without the local profile. 
 
-This can of-course be achieved using manual build profiles but it is cumbersome and error prone. We can instead use automatic profiles, simply by adding the following to `buildsys/profiles/local-dev.py`: 
+This can of-course be achieved using manual build profiles but it is cumbersome and error prone. We can instead use automatic profiles, simply by adding the following to `etc/rp/profiles/local-dev.py`: 
 
 ```python
-# buildsys/profiles/local-dev.py
+# etc/rp/profiles/local-dev.py
 
 if execution.command_name not in ('build', 'publish'):
     props["some-dep"] = { "path": '../some-dep-local-copy', "develop": True }
 ``` 
 
-(We probably also want to add `buildsys/profiles/local-dev.py` to `.gitignore` as it is specific to our machine)
+(We probably also want to add `etc/rp/profiles/local-dev.py` to `.gitignore` as it is specific to our machine)
 
 
 
