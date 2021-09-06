@@ -69,6 +69,7 @@ Same as [original](https://python-poetry.org/docs/cli/#lock), with the following
 
 #### Behavior changes
 * On multi-package projects, propagate the operation for all sub projects
+* The lock file is located in the project directory under `etc/rp/lock.toml`
 
 ## version
 Same as [original](https://python-poetry.org/docs/cli/#version)
