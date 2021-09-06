@@ -1,5 +1,7 @@
 This page document the configuration options that was added to relaxed-poetry, unless otherwise specified, all poetry's original configuration also work in this version.
 
+:information_source: Unlike Poetry, Relaxed-Poetry store its local configuration files in your project directory under `etc/rp/config.toml`
+
 ## Virtual Environments
 
 ### `virtualenvs.in-project` 
