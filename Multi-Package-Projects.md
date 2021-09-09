@@ -24,6 +24,10 @@ When invoking the `rp` cli on a parent project its behavior is modified as follo
 - `config`, `new`, and `init` will act normally
 - The rest of the commands are unavailable.
 
+### Container-only parent projects
+Sometimes, a parent project is only required in order to contain it's sub-projects and it is not representing a package by itself. In such case there is no need to create or manage a virtual-environment for it. To indicate that the parent project is such a container just make sure it does not have a `[tool.poetry.dependencies]` table.
+
+
 ## Sub-project
 Sub-projects are just a regular relaxed-poetry projects, if the sub-project is located in a directory that cannot be found inside a parent project directory (in other words it is not nested inside a parent project) then the parent project must be defined in the `pyproject toml` as follows:
 
@@ -39,7 +43,7 @@ parent-project = 'path-to-parent-project'
 
 
 ## Sibling dependencies
-a sub-project can depend on its sibling using  a sibling dependency:
+A sub-project can depend on its sibling using  a sibling dependency:
 
 ```toml
 # pyproject.toml
@@ -50,6 +54,8 @@ sibling-1 = { sibling=true, version='^1.2.3' }
 ```
 
 The dependency work similar to path dependency with `develop=true` but when building a package the sub project will depend on the given version.
+
+Non-container parent project are also considered as sub-projects and therefore can also depend on siblings.
 
 :information_source: You don't have to specify the version, if you don't it defaults to `^<actual sibling version>`, where actual sibling version is taken from its `pyproject.toml` file. 
 
