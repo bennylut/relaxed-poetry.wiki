@@ -22,7 +22,7 @@ This directory defines the "parent" project for all the given sub-projects.
 When invoking the `rp` cli on a parent project its behavior is modified as follows:
 - `install`, `update`, `build`, and `publish` commands are propagated to each of the sub-projects
 - `config`, `new`, and `init` will act normally
-- The rest of the commands are unavailable.
+- The rest of the commands are available only if the parent is not a container-only parent project.
 
 ### Container-only parent projects
 Sometimes, a parent project is only required in order to contain it's sub-projects and it is not representing a package by itself. In such case there is no need to create or manage a virtual-environment for it. To indicate that the parent project is such a container just make sure it does not have a `[tool.poetry.dependencies]` table.
