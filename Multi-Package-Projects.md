@@ -29,7 +29,7 @@ Sometimes, a parent project is only required in order to contain it's sub-projec
 
 
 ## Sub-project
-Sub-projects are just a regular relaxed-poetry projects, if the sub-project is located in a directory that cannot be found inside a parent project directory (in other words it is not nested inside a parent project) then the parent project must be defined in the `pyproject toml` as follows:
+Sub-projects are just a regular relaxed-poetry projects and non-container parent projects, if the sub-project is located in a directory that cannot be found inside a parent project directory (in other words it is not nested inside a parent project) then the parent project must be defined in the `pyproject toml` as follows:
 
 ```toml
 # pyproject.toml
