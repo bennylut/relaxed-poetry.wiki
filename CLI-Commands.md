@@ -10,7 +10,7 @@ Same as [original](https://python-poetry.org/docs/cli/#global-options), with the
 - `--profile <p1,p2,...,pn>` - Activates a set of [manual build profiles](https://github.com/bennylut/relaxed-poetry/wiki/Properties-and-Build-Profiles#manual-build-profiles) (p1,p2,...,pn) for the given command. 
 
 ## new
-Same as [original](https://python-poetry.org/docs/cli/#new)
+Creates new projects and other components, see: [Extended documentation](https://github.com/bennylut/relaxed-poetry/wiki/Components-and-Projects-Scaffolding)  
 
 ## init
 Same as [original](https://python-poetry.org/docs/cli/#init)
