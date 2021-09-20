@@ -1,5 +1,3 @@
-**This is a documentation for a feature that is still in draft state, the information that is given here is not applicable to the current version of relaxed-poetry**
-
 relaxed-poetry's `new` command is different than the original command. While poetry's `new` command is used to generate a project, relaxed-poetry's `new` command can be used to generate any directory trees - projects, modules, build profiles and any custom component. 
 It does so by integrating with [protopy](https://github.com/bennylut/protopy) which is a directory tree templating engine. 
 
