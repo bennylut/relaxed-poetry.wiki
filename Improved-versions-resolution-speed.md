@@ -34,3 +34,5 @@ url = "https://download.pytorch.org/whl/cu111/"
 secondary = true
 ```
    
+## Improved Caching 
+Another major improvement is achieved by improving poetry's cache mechanism. First by unifying the dependency resolution and dependency installation caches and second by choosing better versions to cache. 
