@@ -20,6 +20,8 @@ Same as [original](https://python-poetry.org/docs/cli/#init)
 
 ## install
 
+This command were completely rewritten in relaxed-poetry
+
 ```console
 Usage:
   install [options] [--] [<packages>...]
